@@ -12,442 +12,453 @@
 <title>Lifetrack</title>
 <style>
 :root {
-  --bg: #ffffff;
-  --bg2: #f6f6f4;
-  --bg3: #eeede9;
-  --text: #1a1a1a;
-  --text2: #666560;
-  --text3: #a09e99;
-  --border: rgba(0,0,0,0.09);
-  --border2: rgba(0,0,0,0.15);
-  --accent: #1a1a1a;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --nav-h: 56px;
-  --header-h: 52px;
+  --bg: #ffffff; --bg2: #f6f6f4; --bg3: #eeede9;
+  --text: #1a1a1a; --text2: #666560; --text3: #a09e99;
+  --border: rgba(0,0,0,0.09); --border2: rgba(0,0,0,0.15);
+  --safe-top: env(safe-area-inset-top,0px); --safe-bottom: env(safe-area-inset-bottom,0px);
+  --nav-h: 56px; --header-h: 52px;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme:dark) {
   :root {
-    --bg: #141414;
-    --bg2: #1e1e1c;
-    --bg3: #272725;
-    --text: #f0efe9;
-    --text2: #9e9c96;
-    --text3: #5a5955;
-    --border: rgba(255,255,255,0.08);
-    --border2: rgba(255,255,255,0.14);
-    --accent: #f0efe9;
+    --bg:#141414; --bg2:#1e1e1c; --bg3:#272725;
+    --text:#f0efe9; --text2:#9e9c96; --text3:#5a5955;
+    --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
   }
 }
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
 
-/* Layout */
-#app { display: flex; flex-direction: column; height: 100%; }
-#header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: calc(var(--safe-top) + 10px) 16px 10px;
-  border-bottom: 0.5px solid var(--border);
-  background: var(--bg);
-  min-height: calc(var(--safe-top) + var(--header-h));
-  flex-shrink: 0;
-  position: relative;
-}
-#header-title { font-size: 17px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
-#header-btn { background: none; border: none; color: var(--text2); font-size: 15px; padding: 6px; cursor: pointer; }
-#content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-#nav {
-  display: flex; border-top: 0.5px solid var(--border);
-  padding-bottom: var(--safe-bottom);
-  background: var(--bg); flex-shrink: 0;
-}
-.nav-btn {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 8px 4px; gap: 3px; background: none; border: none; cursor: pointer;
-  color: var(--text3); font-size: 10px; letter-spacing: 0.01em;
-  min-height: var(--nav-h);
-}
-.nav-btn.active { color: var(--text); }
-.nav-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.nav-btn.active svg { stroke-width: 2; }
+/* Header */
+#header{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-top) + 10px) 16px 10px;border-bottom:0.5px solid var(--border);background:var(--bg);min-height:calc(var(--safe-top) + var(--header-h));flex-shrink:0}
+#header-left{display:flex;align-items:center;gap:6px}
+#back-btn{display:none;background:none;border:none;color:var(--text);padding:4px 6px 4px 0;cursor:pointer;align-items:center;gap:2px;font-size:15px;font-weight:500}
+#back-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#back-btn.visible{display:flex}
+#header-title{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-0.3px}
+#header-btn{background:none;border:none;color:var(--text2);padding:6px;cursor:pointer}
+
+/* Content & Nav */
+#content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#nav{display:flex;border-top:0.5px solid var(--border);padding-bottom:var(--safe-bottom);background:var(--bg);flex-shrink:0}
+#nav.hidden{display:none}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;gap:3px;background:none;border:none;cursor:pointer;color:var(--text3);font-size:10px;letter-spacing:.01em;min-height:var(--nav-h)}
+.nav-btn.active{color:var(--text)}
+.nav-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.active svg{stroke-width:2}
 
 /* Panels */
-.panel { display: none; padding: 16px; }
-.panel.active { display: block; }
-
-/* Dashboard */
-.dash-section { margin-bottom: 24px; }
-.dash-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin-bottom: 10px; }
-.dash-cards { display: flex; flex-direction: column; gap: 8px; }
-.dash-card { background: var(--bg2); border-radius: 12px; padding: 12px 14px; }
-.dash-card-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
-.dash-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; color: var(--text); }
-.dash-row:last-child { border-bottom: none; }
-.dash-row-text { flex: 1; line-height: 1.4; }
-.dash-row-meta { font-size: 11px; color: var(--text3); white-space: nowrap; margin-top: 1px; }
-.dash-empty { font-size: 13px; color: var(--text3); padding: 4px 0; }
-.tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
-.htag { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--bg3); color: var(--text2); }
-
-/* Ideas */
-.idea-card { background: var(--bg2); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; position: relative; }
-.idea-card-cat { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
-.idea-card-text { font-size: 14px; color: var(--text); line-height: 1.5; }
-.idea-card-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 8px; }
-.idea-card-date { font-size: 11px; color: var(--text3); margin-left: auto; }
-.card-actions { display: flex; gap: 4px; margin-top: 10px; }
-.card-btn { font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 0.5px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; }
-.card-btn:active { background: var(--bg3); }
-
-/* Tasks */
-.task-group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin: 0 0 8px; }
-.task-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
-.task-item:last-child { border-bottom: none; }
-.task-group { margin-bottom: 24px; }
-.task-cb { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border2); background: transparent; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.task-cb.done { background: var(--text3); border-color: var(--text3); }
-.task-cb.done::after { content: ''; width: 6px; height: 4px; border-left: 1.5px solid var(--bg); border-bottom: 1.5px solid var(--bg); transform: rotate(-45deg) translateY(-1px); display: block; }
-.task-body { flex: 1; min-width: 0; }
-.task-text { font-size: 14px; color: var(--text); line-height: 1.4; }
-.task-text.done { text-decoration: line-through; color: var(--text3); }
-.task-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-.prio { font-size: 10px; padding: 2px 7px; border-radius: 20px; }
-.p-high { background: #FCEBEB; color: #A32D2D; }
-.p-med { background: #FAEEDA; color: #854F0B; }
-.p-low { background: #EAF3DE; color: #3B6D11; }
-.pill { font-size: 10px; padding: 2px 7px; border-radius: 20px; background: var(--bg3); color: var(--text2); }
-.task-edit-btn { background: none; border: none; color: var(--text3); font-size: 18px; padding: 4px; cursor: pointer; flex-shrink: 0; }
-
-/* Journal */
-.j-entry { padding: 14px 0; border-bottom: 0.5px solid var(--border); }
-.j-entry:last-child { border-bottom: none; }
-.j-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.j-date { font-size: 12px; font-weight: 500; color: var(--text); }
-.mood-pill { font-size: 10px; padding: 2px 8px; border-radius: 20px; }
-.mood-great { background: #E1F5EE; color: #085041; }
-.mood-good { background: #EAF3DE; color: #27500A; }
-.mood-neutral { background: #F1EFE8; color: #444441; }
-.mood-tired { background: #FAEEDA; color: #633806; }
-.mood-stressed { background: #FCEBEB; color: #791F1F; }
-.j-text { font-size: 14px; color: var(--text); line-height: 1.6; }
-.j-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-
-/* Add / Edit sheet */
-#sheet-overlay {
-  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35);
-  z-index: 100; align-items: flex-end; justify-content: center;
-}
-#sheet-overlay.open { display: flex; }
-#sheet {
-  background: var(--bg); border-radius: 20px 20px 0 0;
-  padding: 0 16px calc(var(--safe-bottom) + 16px);
-  width: 100%; max-height: 90vh; overflow-y: auto;
-}
-.sheet-handle { width: 36px; height: 4px; border-radius: 2px; background: var(--bg3); margin: 10px auto 14px; }
-.sheet-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
-.field-label { font-size: 12px; color: var(--text3); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
-.field { margin-bottom: 14px; }
-.field input, .field textarea, .field select {
-  width: 100%; font-size: 15px; padding: 10px 12px; border-radius: 10px;
-  border: 0.5px solid var(--border2); background: var(--bg2); color: var(--text);
-  font-family: inherit; -webkit-appearance: none; appearance: none;
-}
-.field textarea { min-height: 100px; resize: none; line-height: 1.5; }
-.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--text3); }
-.sheet-hint { font-size: 12px; color: var(--text3); margin-top: 4px; }
-.sheet-actions { display: flex; gap: 8px; margin-top: 6px; }
-.btn-primary { flex: 1; padding: 13px; font-size: 15px; font-weight: 500; border-radius: 12px; border: none; background: var(--text); color: var(--bg); cursor: pointer; }
-.btn-secondary { padding: 13px 16px; font-size: 15px; border-radius: 12px; border: 0.5px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; }
-.btn-danger { padding: 13px 16px; font-size: 15px; border-radius: 12px; border: none; background: transparent; color: #A32D2D; cursor: pointer; }
+.panel{display:none;padding:16px}
+.panel.active{display:block}
 
 /* Search bar */
-#search-bar { padding: 10px 16px; border-bottom: 0.5px solid var(--border); display: none; }
-#search-bar.active { display: block; }
-#search-inp {
-  width: 100%; font-size: 15px; padding: 9px 12px 9px 36px; border-radius: 10px;
-  border: 0.5px solid var(--border2); background: var(--bg2); color: var(--text);
-  font-family: inherit; -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a09e99' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 10px center;
-}
-#search-inp:focus { outline: none; border-color: var(--text3); }
+#search-bar{padding:10px 16px;border-bottom:0.5px solid var(--border);display:none}
+#search-bar.active{display:block}
+#search-inp{width:100%;font-size:15px;padding:9px 12px 9px 36px;border-radius:10px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-family:inherit;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a09e99' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center}
+#search-inp:focus{outline:none;border-color:var(--text3)}
 
-/* Misc */
-.empty-state { text-align: center; color: var(--text3); font-size: 14px; padding: 40px 20px; line-height: 1.6; }
-.section-divider { height: 0.5px; background: var(--border); margin: 0 0 20px; }
-mark { background: #FAC775; color: #633806; border-radius: 2px; }
+/* Dashboard */
+.dash-section{margin-bottom:22px}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dash-link{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text);font-weight:600;display:flex;align-items:center;gap:5px;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--border2);cursor:pointer;background:none;border:none;padding:0}
+.dash-link svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dash-add{width:28px;height:28px;border-radius:50%;background:var(--bg2);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.dash-add svg{width:14px;height:14px;stroke:var(--text2);stroke-width:2.2;fill:none;stroke-linecap:round}
+.dash-card{background:var(--bg2);border-radius:12px;padding:10px 13px}
+.dash-row{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--text)}
+.dash-row:last-child{border-bottom:none}
+.dash-row-text{flex:1;line-height:1.4}
+.dash-row-meta{font-size:11px;color:var(--text3);white-space:nowrap;margin-top:1px}
+.dash-empty{font-size:13px;color:var(--text3);padding:4px 0}
+.dash-cb{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;margin-top:2px}
+
+/* Hashtag cloud */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.htag{font-size:12px;padding:5px 11px;border-radius:20px;background:var(--bg2);color:var(--text2);border:0.5px solid var(--border);cursor:pointer;font-family:inherit}
+.htag:active{background:var(--bg3)}
+
+/* Ideas */
+.idea-card{background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.idea-card-cat{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.idea-card-text{font-size:14px;color:var(--text);line-height:1.5}
+.idea-card-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
+.idea-card-date{font-size:11px;color:var(--text3);margin-left:auto}
+.card-actions{display:flex;gap:4px;margin-top:10px}
+.card-btn{font-size:12px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer}
+.card-btn:active{background:var(--bg3)}
+
+/* Tasks */
+.task-group-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:0 0 8px}
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.task-item:last-child{border-bottom:none}
+.task-group{margin-bottom:24px}
+.task-cb{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.task-cb.done{background:var(--text3);border-color:var(--text3)}
+.task-cb.done::after{content:'';width:6px;height:4px;border-left:1.5px solid var(--bg);border-bottom:1.5px solid var(--bg);transform:rotate(-45deg) translateY(-1px);display:block}
+.task-body{flex:1;min-width:0}
+.task-text{font-size:14px;color:var(--text);line-height:1.4}
+.task-text.done{text-decoration:line-through;color:var(--text3)}
+.task-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.prio{font-size:10px;padding:2px 7px;border-radius:20px}
+.p-high{background:#FCEBEB;color:#A32D2D}
+.p-med{background:#FAEEDA;color:#854F0B}
+.p-low{background:#EAF3DE;color:#3B6D11}
+.pill{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--bg3);color:var(--text2);cursor:pointer}
+.pill:active{background:var(--border2)}
+.task-edit-btn{background:none;border:none;color:var(--text3);font-size:18px;padding:4px;cursor:pointer;flex-shrink:0}
+
+/* Journal */
+.j-entry{padding:14px 0;border-bottom:0.5px solid var(--border)}
+.j-entry:last-child{border-bottom:none}
+.j-header{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.j-date{font-size:12px;font-weight:500;color:var(--text)}
+.j-time{font-size:11px;color:var(--text3)}
+.mood-pill{font-size:10px;padding:2px 8px;border-radius:20px}
+.mood-great{background:#E1F5EE;color:#085041}
+.mood-good{background:#EAF3DE;color:#27500A}
+.mood-neutral{background:#F1EFE8;color:#444441}
+.mood-tired{background:#FAEEDA;color:#633806}
+.mood-stressed{background:#FCEBEB;color:#791F1F}
+.j-text{font-size:14px;color:var(--text);line-height:1.6}
+.j-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+
+/* Sheet */
+#sheet-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;align-items:flex-end;justify-content:center}
+#sheet-overlay.open{display:flex}
+#sheet{background:var(--bg);border-radius:20px 20px 0 0;padding:0 16px calc(var(--safe-bottom) + 16px);width:100%;max-height:90vh;overflow-y:auto}
+.sheet-handle{width:36px;height:4px;border-radius:2px;background:var(--bg3);margin:10px auto 14px}
+.sheet-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:14px}
+.field-label{font-size:12px;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.field{margin-bottom:14px}
+.field input,.field textarea,.field select{width:100%;font-size:15px;padding:10px 12px;border-radius:10px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-family:inherit;-webkit-appearance:none;appearance:none}
+.field textarea{min-height:100px;resize:none;line-height:1.5}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--text3)}
+.sheet-hint{font-size:12px;color:var(--text3);margin-top:4px}
+.sheet-actions{display:flex;gap:8px;margin-top:6px}
+.btn-primary{flex:1;padding:13px;font-size:15px;font-weight:500;border-radius:12px;border:none;background:var(--text);color:var(--bg);cursor:pointer}
+.btn-secondary{padding:13px 16px;font-size:15px;border-radius:12px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer}
+
+/* Hashtag search result header */
+.search-context{font-size:12px;color:var(--text3);margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--border)}
+.search-context strong{color:var(--text2)}
+.result-section-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:16px 0 8px}
+
+mark{background:#FAC775;color:#633806;border-radius:2px}
+.empty-state{text-align:center;color:var(--text3);font-size:14px;padding:40px 20px;line-height:1.6}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="header">
-    <div id="header-title">Lifetrack</div>
-    <button id="header-btn" onclick="toggleSearch()" aria-label="Search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    </button>
+    <div id="header-left">
+      <button id="back-btn" onclick="goHome()" aria-label="Back to Home">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Home
+      </button>
+      <div id="header-title">Lifetrack</div>
+    </div>
+    <button id="header-btn" aria-label="Search"></button>
   </div>
-
-  <div id="search-bar">
-    <input type="search" id="search-inp" placeholder="Search everything..." oninput="onSearch()" autocomplete="off" autocorrect="off" spellcheck="false">
-  </div>
-
+  <div id="search-bar"><input type="search" id="search-inp" placeholder="Search everything..." oninput="onSearch()" autocomplete="off" autocorrect="off" spellcheck="false"></div>
   <div id="content">
     <div class="panel active" id="panel-dash"></div>
     <div class="panel" id="panel-ideas"></div>
     <div class="panel" id="panel-tasks"></div>
     <div class="panel" id="panel-journal"></div>
+    <div class="panel" id="panel-search"></div>
   </div>
-
-  <nav id="nav">
-    <button class="nav-btn active" onclick="sw('dash')" id="nav-dash">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      Home
-    </button>
+  <nav id="nav" class="hidden">
     <button class="nav-btn" onclick="sw('ideas')" id="nav-ideas">
-      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
-      Ideas
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>Ideas
     </button>
     <button class="nav-btn" onclick="sw('tasks')" id="nav-tasks">
-      <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-      Tasks
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Tasks
     </button>
     <button class="nav-btn" onclick="sw('journal')" id="nav-journal">
-      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
-      Journal
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>Journal
     </button>
   </nav>
 </div>
 
-<!-- Bottom Sheet -->
 <div id="sheet-overlay" onclick="closeSheet(event)">
-  <div id="sheet">
-    <div class="sheet-handle"></div>
-    <div id="sheet-body"></div>
-  </div>
+  <div id="sheet"><div class="sheet-handle"></div><div id="sheet-body"></div></div>
 </div>
 
 <script>
-// ─── State ───────────────────────────────────────────────────────────────────
-let state = { ideas: [], tasks: { today: [], upcoming: [] }, journal: [] };
+// ─── Constants ────────────────────────────────────────────────────────────────
+const MOODS = ['great','good','neutral','tired','stressed'];
+const CATS  = ['Personal','Product','Creative','Work','Health','Finance','Other'];
+const PRIOS = [['p-high','High'],['p-med','Medium'],['p-low','Low']];
+const GROUPS = ['today','tomorrow','later'];
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let state = { ideas:[], tasks:{today:[],tomorrow:[],later:[]}, journal:[] };
 let curPanel = 'dash';
 let searchQ = '';
+let hashFilter = '';   // active hashtag filter
 let editingId = null;
-let editingGroup = null;
 let nextId = 1;
 
-const MOODS = ['great','good','neutral','tired','stressed'];
-const CATS = ['Personal','Product','Creative','Work','Health','Finance','Other'];
-const PRIOS = [['p-high','High'],['p-med','Medium'],['p-low','Low']];
-
-// ─── Persistence ─────────────────────────────────────────────────────────────
+// ─── Persistence ──────────────────────────────────────────────────────────────
 function save() {
-  try { localStorage.setItem('lt3', JSON.stringify(state)); } catch(e) {}
+  try { localStorage.setItem('lt4', JSON.stringify(state)); } catch(e) {}
 }
 function load() {
   try {
-    const d = localStorage.getItem('lt3');
-    if (d) state = JSON.parse(d);
-    // figure out next id
-    const all = [...state.ideas, ...state.tasks.today, ...state.tasks.upcoming, ...state.journal];
+    const d = localStorage.getItem('lt4');
+    if (d) {
+      const parsed = JSON.parse(d);
+      // migrate old 'upcoming' group to 'later'
+      if (parsed.tasks && parsed.tasks.upcoming && !parsed.tasks.later) {
+        parsed.tasks.later = parsed.tasks.upcoming;
+        delete parsed.tasks.upcoming;
+      }
+      if (parsed.tasks && !parsed.tasks.tomorrow) parsed.tasks.tomorrow = [];
+      if (parsed.tasks && !parsed.tasks.later) parsed.tasks.later = [];
+      state = parsed;
+    }
+    const all = [...state.ideas, ...allTasks(), ...state.journal];
     if (all.length) nextId = Math.max(...all.map(x => x.id || 0)) + 1;
   } catch(e) {}
 }
 
-// ─── Hashtags ─────────────────────────────────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+function allTasks() { return [...state.tasks.today, ...state.tasks.tomorrow, ...state.tasks.later]; }
+
 function extractTags(text) {
-  return [...new Set((text.match(/#[\w]+/g) || []).map(t => t.toLowerCase()))];
-}
-function allTags() {
-  const all = [...state.ideas, ...state.tasks.today, ...state.tasks.upcoming, ...state.journal];
-  const tags = new Set();
-  all.forEach(x => (x.tags || []).forEach(t => tags.add(t)));
-  return [...tags].sort();
-}
-function renderTagPills(tags) {
-  return (tags || []).map(t => `<span class="pill">${t}</span>`).join('');
-}
-function hi(text) {
-  if (!searchQ || !text) return text || '';
-  const esc = searchQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
-}
-function matchQ(item) {
-  if (!searchQ) return true;
-  const q = searchQ.toLowerCase();
-  return (item.text || '').toLowerCase().includes(q) ||
-         (item.tags || []).some(t => t.toLowerCase().includes(q)) ||
-         (item.cat || '').toLowerCase().includes(q) ||
-         (item.mood || '').toLowerCase().includes(q);
+  return [...new Set((text.match(/#[\w]+/g)||[]).map(t=>t.toLowerCase()))];
 }
 
-// ─── Date helpers ─────────────────────────────────────────────────────────────
+function tagFrequency() {
+  const freq = {};
+  const all = [...state.ideas, ...allTasks(), ...state.journal];
+  all.forEach(x => (x.tags||[]).forEach(t => { freq[t]=(freq[t]||0)+1; }));
+  // sort by frequency desc, then by most recently seen
+  return Object.entries(freq).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+}
+
 function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function fmtDateShort(iso) {
+  if (!iso) return '';
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+function fmtTime(iso) {
+  if (!iso) return '';
   const d = new Date(iso);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
-function todayISO() {
-  return new Date().toISOString().split('T')[0];
+function nowISO() { return new Date().toISOString(); }
+function todayISO() { return new Date().toISOString().split('T')[0]; }
+
+function hi(text) {
+  if (!searchQ || !text) return text||'';
+  const esc = searchQ.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return text.replace(new RegExp(`(${esc})`,'gi'),'<mark>$1</mark>');
 }
-function todayDisplay() {
-  return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+function matchQ(item) {
+  const q = (searchQ||'').toLowerCase();
+  const h = (hashFilter||'').toLowerCase();
+  const textMatch = !q || (item.text||'').toLowerCase().includes(q) || (item.rawText||'').toLowerCase().includes(q) || (item.tags||[]).some(t=>t.toLowerCase().includes(q)) || (item.cat||'').toLowerCase().includes(q) || (item.mood||'').toLowerCase().includes(q);
+  const tagMatch = !h || (item.tags||[]).includes(h);
+  return textMatch && tagMatch;
+}
+
+function renderTagPills(tags) {
+  return (tags||[]).map(t=>`<span class="pill" onclick="searchByTag('${t}')">${t}</span>`).join('');
+}
+
+function catStyle(cat) {
+  const s={Personal:'background:#EEEDFE;color:#3C3489',Product:'background:#E6F1FB;color:#0C447C',Creative:'background:#FBEAF0;color:#72243E',Work:'background:#EAF3DE;color:#27500A',Health:'background:#E1F5EE;color:#085041',Finance:'background:#FAEEDA;color:#633806',Other:'background:#F1EFE8;color:#444441'};
+  return s[cat]||s.Other;
 }
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
 function sw(name) {
   curPanel = name;
-  searchQ = '';
+  searchQ = ''; hashFilter = '';
   document.getElementById('search-inp').value = '';
   document.getElementById('search-bar').classList.remove('active');
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + name).classList.add('active');
-  document.getElementById('nav-' + name).classList.add('active');
-  const titles = { dash: 'Lifetrack', ideas: 'Ideas', tasks: 'Tasks', journal: 'Journal' };
-  document.getElementById('header-title').textContent = titles[name];
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if (document.getElementById('nav-'+name)) document.getElementById('nav-'+name).classList.add('active');
+
+  const isDash = name === 'dash';
+  document.getElementById('nav').classList.toggle('hidden', isDash);
+  document.getElementById('back-btn').classList.toggle('visible', !isDash);
+  document.getElementById('header-title').textContent = {dash:'Lifetrack',ideas:'Ideas',tasks:'Tasks',journal:'Journal',search:'Search'}[name]||name;
+
+  // header right button
+  const btn = document.getElementById('header-btn');
+  if (isDash) {
+    btn.setAttribute('aria-label','Search');
+    btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`;
+    btn.onclick = toggleSearch;
+  } else if (name === 'search') {
+    btn.innerHTML = '';
+    btn.onclick = null;
+  } else {
+    btn.setAttribute('aria-label','Add');
+    btn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+    btn.onclick = openAdd;
+  }
   render();
 }
+
+function goHome() { sw('dash'); }
 
 function toggleSearch() {
   const bar = document.getElementById('search-bar');
   const inp = document.getElementById('search-inp');
   if (bar.classList.contains('active')) {
-    bar.classList.remove('active');
-    searchQ = '';
-    inp.value = '';
-    render();
+    bar.classList.remove('active'); searchQ=''; inp.value=''; render();
   } else {
-    bar.classList.add('active');
-    inp.focus();
+    bar.classList.add('active'); inp.focus();
   }
 }
+
 function onSearch() {
   searchQ = document.getElementById('search-inp').value.toLowerCase().trim();
   render();
 }
 
+function searchByTag(tag) {
+  hashFilter = tag;
+  sw('search');
+  document.getElementById('header-title').textContent = tag;
+}
+
 // ─── Render ───────────────────────────────────────────────────────────────────
 function render() {
-  if (curPanel === 'dash') renderDash();
-  else if (curPanel === 'ideas') renderIdeas();
-  else if (curPanel === 'tasks') renderTasks();
-  else if (curPanel === 'journal') renderJournal();
+  if (curPanel==='dash') renderDash();
+  else if (curPanel==='ideas') renderIdeas();
+  else if (curPanel==='tasks') renderTasks();
+  else if (curPanel==='journal') renderJournal();
+  else if (curPanel==='search') renderSearch();
 }
 
 // Dashboard
 function renderDash() {
   const el = document.getElementById('panel-dash');
-  const recentIdeas = state.ideas.slice(0, 3);
-  const pendingTasks = [...state.tasks.today, ...state.tasks.upcoming].filter(t => !t.done).slice(0, 4);
-  const recentJournal = state.journal.slice(0, 3);
-  const tags = allTags().slice(0, 20);
+  const recentIdeas = state.ideas.slice(0,3);
+  const openTasks = allTasks().filter(t=>!t.done).slice(0,4);
+  const recentJournal = state.journal.slice(0,3);
+  const topTags = tagFrequency().slice(0,16);
 
   const ideasHTML = recentIdeas.length
-    ? recentIdeas.map(i => `<div class="dash-row"><div class="dash-row-text">${i.text.replace(/#[\w]+/g,'').trim()}</div><div class="dash-row-meta">${i.cat}</div></div>`).join('')
+    ? recentIdeas.map(i=>`<div class="dash-row"><div class="dash-row-text">${i.text}</div><div class="dash-row-meta">${i.cat}</div></div>`).join('')
     : '<div class="dash-empty">No ideas yet</div>';
 
-  const tasksHTML = pendingTasks.length
-    ? pendingTasks.map(t => `<div class="dash-row"><div class="dash-row-text">${t.text.replace(/#[\w]+/g,'').trim()}</div><div class="dash-row-meta">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</div></div>`).join('')
-    : '<div class="dash-empty">All clear</div>';
+  const tasksHTML = openTasks.length
+    ? openTasks.map(t=>`<div class="dash-row"><div class="dash-cb"></div><div class="dash-row-text">${t.text}</div><div class="dash-row-meta">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</div></div>`).join('')
+    : '<div class="dash-empty">All clear ✓</div>';
 
   const journalHTML = recentJournal.length
-    ? recentJournal.map(j => `<div class="dash-row"><div class="dash-row-text">${(j.text||'').replace(/#[\w]+/g,'').trim().slice(0,80)}${j.text&&j.text.length>80?'…':''}</div><div class="dash-row-meta">${fmtDate(j.date)}</div></div>`).join('')
+    ? recentJournal.map(j=>`<div class="dash-row"><div class="dash-row-text">${(j.text||'').slice(0,70)}${j.text&&j.text.length>70?'…':''}</div><div class="dash-row-meta">${fmtDateShort(j.date)}</div></div>`).join('')
     : '<div class="dash-empty">No entries yet</div>';
 
-  const tagsHTML = tags.length
-    ? `<div class="tag-cloud">${tags.map(t=>`<span class="htag">${t}</span>`).join('')}</div>`
-    : '<div class="dash-empty">Tags you use will appear here</div>';
+  const tagsHTML = topTags.length
+    ? `<div class="tag-cloud">${topTags.map(t=>`<button class="htag" onclick="searchByTag('${t}')">${t}</button>`).join('')}</div>`
+    : '<div class="dash-empty" style="padding:4px 0">Tags you use will appear here</div>';
 
   el.innerHTML = `
     <div class="dash-section">
-      <div class="dash-label">Recent ideas</div>
+      <div class="dash-header">
+        <button class="dash-link" onclick="sw('ideas')">
+          <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+          Recent Ideas
+        </button>
+        <button class="dash-add" onclick="openAddIdea()" aria-label="Add idea"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </div>
       <div class="dash-card">${ideasHTML}</div>
     </div>
     <div class="dash-section">
-      <div class="dash-label">Open tasks</div>
+      <div class="dash-header">
+        <button class="dash-link" onclick="sw('tasks')">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+          Open Tasks
+        </button>
+        <button class="dash-add" onclick="openAddTask()" aria-label="Add task"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </div>
       <div class="dash-card">${tasksHTML}</div>
     </div>
     <div class="dash-section">
-      <div class="dash-label">Recent journal</div>
+      <div class="dash-header">
+        <button class="dash-link" onclick="sw('journal')">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>
+          Recent Journal
+        </button>
+        <button class="dash-add" onclick="openAddJournal()" aria-label="Add journal entry"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </div>
       <div class="dash-card">${journalHTML}</div>
     </div>
     <div class="dash-section">
-      <div class="dash-label">Your hashtags</div>
+      <div class="dash-header">
+        <span class="dash-link" style="text-decoration:none;cursor:default">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Hashtags
+        </span>
+      </div>
       ${tagsHTML}
-    </div>
-  `;
+    </div>`;
 }
 
 // Ideas
 function renderIdeas() {
   const el = document.getElementById('panel-ideas');
   const filtered = state.ideas.filter(matchQ);
-  const catColors = {Personal:'#EEEDFE;color:#3C3489',Product:'#E6F1FB;color:#0C447C',Creative:'#FBEAF0;color:#72243E',Work:'#EAF3DE;color:#27500A',Health:'#E1F5EE;color:#085041',Finance:'#FAEEDA;color:#633806',Other:'#F1EFE8;color:#444441'};
-
-  if (!filtered.length) {
-    el.innerHTML = `<div class="empty-state">No ideas yet.<br>Tap + to capture one.</div>`;
-    return;
-  }
-  el.innerHTML = filtered.map(i => {
-    const cc = catColors[i.cat] || catColors.Other;
-    const tags = (i.tags||[]).map(t=>`<span class="pill">${t}</span>`).join('');
-    return `<div class="idea-card">
-      <div class="idea-card-cat"><span style="font-size:10px;padding:2px 8px;border-radius:20px;background:${cc.split(';')[0].replace('background:','')};color:${cc.split('color:')[1]}">${i.cat}</span></div>
-      <div class="idea-card-text">${hi(i.text.replace(/#[\w]+/g,'').trim())}</div>
-      <div class="idea-card-meta">${tags}<span class="idea-card-date">${fmtDate(i.date)}</span></div>
+  if (!filtered.length) { el.innerHTML=`<div class="empty-state">No ideas yet.<br>Tap + to capture one.</div>`; return; }
+  el.innerHTML = filtered.map(i=>`
+    <div class="idea-card">
+      <div class="idea-card-cat"><span style="font-size:10px;padding:2px 8px;border-radius:20px;${catStyle(i.cat)}">${i.cat}</span></div>
+      <div class="idea-card-text">${hi(i.text)}</div>
+      <div class="idea-card-meta">${renderTagPills(i.tags)}<span class="idea-card-date">${fmtDateShort(i.date)}</span></div>
       <div class="card-actions">
         <button class="card-btn" onclick="openEdit('idea',${i.id})">Edit</button>
         <button class="card-btn" onclick="delIdea(${i.id})">Delete</button>
       </div>
-    </div>`;
-  }).join('');
+    </div>`).join('');
 }
 
 // Tasks
 function renderTasks() {
   const el = document.getElementById('panel-tasks');
-  function taskRows(list, group) {
-    const filtered = list.filter(matchQ);
-    if (!filtered.length) return '<div class="dash-empty" style="padding:8px 0">None</div>';
-    return filtered.map(t => `
-      <div class="task-item">
-        <div class="task-cb ${t.done?'done':''}" onclick="togTask('${group}',${t.id})"></div>
-        <div class="task-body">
-          <div class="task-text ${t.done?'done':''}">${hi(t.text.replace(/#[\w]+/g,'').trim())}</div>
-          <div class="task-pills">
-            <span class="prio ${t.prio}">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</span>
-            ${renderTagPills(t.tags)}
-          </div>
-        </div>
-        <button class="task-edit-btn" onclick="openEdit('task',${t.id},'${group}')" aria-label="Edit">···</button>
-      </div>`).join('');
-  }
-  el.innerHTML = `
-    <div class="task-group">
-      <div class="task-group-label">Today</div>
-      ${taskRows(state.tasks.today,'today')}
-    </div>
-    <div class="task-group">
-      <div class="task-group-label">Upcoming</div>
-      ${taskRows(state.tasks.upcoming,'upcoming')}
-    </div>`;
+  const groupDefs = [['today','Today'],['tomorrow','Tomorrow'],['later','Later']];
+  el.innerHTML = groupDefs.map(([key,label])=>{
+    const filtered = state.tasks[key].filter(matchQ);
+    const rows = filtered.length
+      ? filtered.map(t=>`
+          <div class="task-item">
+            <div class="task-cb ${t.done?'done':''}" onclick="togTask('${key}',${t.id})"></div>
+            <div class="task-body">
+              <div class="task-text ${t.done?'done':''}">${hi(t.text)}</div>
+              <div class="task-pills"><span class="prio ${t.prio}">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</span>${renderTagPills(t.tags)}</div>
+            </div>
+            <button class="task-edit-btn" onclick="openEdit('task',${t.id},'${key}')" aria-label="Edit">···</button>
+          </div>`).join('')
+      : '<div class="dash-empty" style="padding:6px 0">None</div>';
+    return `<div class="task-group"><div class="task-group-label">${label}</div>${rows}</div>`;
+  }).join('');
 }
 
 // Journal
 function renderJournal() {
   const el = document.getElementById('panel-journal');
   const filtered = state.journal.filter(matchQ);
-  if (!filtered.length) {
-    el.innerHTML = `<div class="empty-state">No entries yet.<br>Tap + to write today's entry.</div>`;
-    return;
-  }
-  el.innerHTML = filtered.map(j => `
+  if (!filtered.length) { el.innerHTML=`<div class="empty-state">No entries yet.<br>Tap + to write today's entry.</div>`; return; }
+  el.innerHTML = filtered.map(j=>`
     <div class="j-entry">
       <div class="j-header">
         <span class="j-date">${fmtDate(j.date)}</span>
-        ${j.mood ? `<span class="mood-pill mood-${j.mood}">${j.mood}</span>` : ''}
+        ${j.createdAt?`<span class="j-time">· ${fmtTime(j.createdAt)}</span>`:''}
+        ${j.mood?`<span class="mood-pill mood-${j.mood}">${j.mood}</span>`:''}
       </div>
-      <div class="j-text">${hi((j.text||'').replace(/#[\w]+/g,'').trim())}</div>
+      <div class="j-text">${hi(j.text||'')}</div>
       <div class="j-pills">${renderTagPills(j.tags)}</div>
       <div class="card-actions" style="margin-top:8px">
         <button class="card-btn" onclick="openEdit('journal',${j.id})">Edit</button>
@@ -456,165 +467,183 @@ function renderJournal() {
     </div>`).join('');
 }
 
+// Hashtag / global search results
+function renderSearch() {
+  const el = document.getElementById('panel-search');
+  const q = hashFilter || searchQ;
+  if (!q) { el.innerHTML='<div class="empty-state">Nothing to search for.</div>'; return; }
+
+  const ideas = state.ideas.filter(matchQ);
+  const tasks = allTasks().filter(matchQ);
+  const journal = state.journal.filter(matchQ);
+  const total = ideas.length + tasks.length + journal.length;
+
+  if (!total) { el.innerHTML=`<div class="empty-state">No results for <strong>${q}</strong></div>`; return; }
+
+  let html = `<div class="search-context">Results for <strong>${q}</strong> — ${total} found</div>`;
+
+  if (ideas.length) {
+    html += `<div class="result-section-label">Ideas</div>`;
+    html += ideas.map(i=>`
+      <div class="idea-card">
+        <div class="idea-card-cat"><span style="font-size:10px;padding:2px 8px;border-radius:20px;${catStyle(i.cat)}">${i.cat}</span></div>
+        <div class="idea-card-text">${hi(i.text)}</div>
+        <div class="idea-card-meta">${renderTagPills(i.tags)}<span class="idea-card-date">${fmtDateShort(i.date)}</span></div>
+      </div>`).join('');
+  }
+  if (tasks.length) {
+    html += `<div class="result-section-label">Tasks</div>`;
+    html += `<div style="background:var(--bg2);border-radius:12px;padding:2px 14px;margin-bottom:10px">` +
+      tasks.map(t=>`
+        <div class="task-item">
+          <div class="task-cb ${t.done?'done':''}"></div>
+          <div class="task-body">
+            <div class="task-text ${t.done?'done':''}">${hi(t.text)}</div>
+            <div class="task-pills"><span class="prio ${t.prio}">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</span>${renderTagPills(t.tags)}</div>
+          </div>
+        </div>`).join('') + `</div>`;
+  }
+  if (journal.length) {
+    html += `<div class="result-section-label">Journal</div>`;
+    html += journal.map(j=>`
+      <div class="j-entry">
+        <div class="j-header">
+          <span class="j-date">${fmtDate(j.date)}</span>
+          ${j.createdAt?`<span class="j-time">· ${fmtTime(j.createdAt)}</span>`:''}
+          ${j.mood?`<span class="mood-pill mood-${j.mood}">${j.mood}</span>`:''}
+        </div>
+        <div class="j-text">${hi(j.text||'')}</div>
+        <div class="j-pills">${renderTagPills(j.tags)}</div>
+      </div>`).join('');
+  }
+  el.innerHTML = html;
+}
+
 // ─── Sheet ────────────────────────────────────────────────────────────────────
 function openSheet(html) {
   document.getElementById('sheet-body').innerHTML = html;
   document.getElementById('sheet-overlay').classList.add('open');
 }
-function closeSheet(e) {
-  if (e && e.target !== document.getElementById('sheet-overlay')) return;
-  _closeSheet();
-}
-function _closeSheet() {
-  document.getElementById('sheet-overlay').classList.remove('open');
-  editingId = null; editingGroup = null;
-}
+function closeSheet(e) { if (e && e.target!==document.getElementById('sheet-overlay')) return; _closeSheet(); }
+function _closeSheet() { document.getElementById('sheet-overlay').classList.remove('open'); editingId=null; }
 
-// Add buttons via FAB — triggered from header + button
 function openAdd() {
-  if (curPanel === 'ideas') openAddIdea();
-  else if (curPanel === 'tasks') openAddTask();
-  else if (curPanel === 'journal') openAddJournal();
+  if (curPanel==='ideas') openAddIdea();
+  else if (curPanel==='tasks') openAddTask();
+  else if (curPanel==='journal') openAddJournal();
 }
 
 function openAddIdea(prefill) {
   openSheet(`
-    <div class="sheet-title">${prefill ? 'Edit idea' : 'New idea'}</div>
-    <div class="field">
-      <div class="field-label">Category</div>
-      <select id="s-cat">${CATS.map(c=>`<option ${prefill&&prefill.cat===c?'selected':''}>${c}</option>`).join('')}</select>
-    </div>
-    <div class="field">
-      <div class="field-label">Idea</div>
+    <div class="sheet-title">${prefill?'Edit idea':'New idea'}</div>
+    <div class="field"><div class="field-label">Category</div>
+      <select id="s-cat">${CATS.map(c=>`<option ${prefill&&prefill.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div class="field"><div class="field-label">Idea</div>
       <textarea id="s-text" placeholder="What's the idea? Use #hashtags to tag it">${prefill?prefill.rawText:''}</textarea>
-      <div class="sheet-hint">Type #hashtags anywhere in your text</div>
-    </div>
+      <div class="sheet-hint">Type #hashtags anywhere in your text</div></div>
     <div class="sheet-actions">
       <button class="btn-secondary" onclick="_closeSheet()">Cancel</button>
-      <button class="btn-primary" onclick="saveIdea()">${prefill?'Save':'Add idea'}</button>
+      <button class="btn-primary" onclick="saveIdea()">${prefill?'Save changes':'Add idea'}</button>
     </div>`);
-  setTimeout(() => document.getElementById('s-text').focus(), 100);
+  setTimeout(()=>document.getElementById('s-text').focus(),100);
 }
 
 function openAddTask(prefill) {
   openSheet(`
-    <div class="sheet-title">${prefill ? 'Edit task' : 'New task'}</div>
-    <div class="field">
-      <div class="field-label">Priority</div>
-      <select id="s-prio">${PRIOS.map(p=>`<option value="${p[0]}" ${prefill&&prefill.prio===p[0]?'selected':''}>${p[1]}</option>`).join('')}</select>
-    </div>
-    <div class="field">
-      <div class="field-label">When</div>
+    <div class="sheet-title">${prefill?'Edit task':'New task'}</div>
+    <div class="field"><div class="field-label">When</div>
       <select id="s-when">
-        <option value="today" ${prefill&&prefill.group==='today'?'selected':''}>Today</option>
-        <option value="upcoming" ${prefill&&prefill.group==='upcoming'?'selected':''}>Upcoming</option>
-      </select>
-    </div>
-    <div class="field">
-      <div class="field-label">Task</div>
+        <option value="today" ${!prefill||prefill.group==='today'?'selected':''}>Today</option>
+        <option value="tomorrow" ${prefill&&prefill.group==='tomorrow'?'selected':''}>Tomorrow</option>
+        <option value="later" ${prefill&&prefill.group==='later'?'selected':''}>Later</option>
+      </select></div>
+    <div class="field"><div class="field-label">Priority</div>
+      <select id="s-prio">${PRIOS.map(p=>`<option value="${p[0]}" ${prefill&&prefill.prio===p[0]?'selected':''}>${p[1]}</option>`).join('')}</select></div>
+    <div class="field"><div class="field-label">Task</div>
       <textarea id="s-text" placeholder="What needs doing? Use #hashtags to tag it">${prefill?prefill.rawText:''}</textarea>
-      <div class="sheet-hint">Type #hashtags anywhere in your text</div>
-    </div>
+      <div class="sheet-hint">Type #hashtags anywhere in your text</div></div>
     <div class="sheet-actions">
       <button class="btn-secondary" onclick="_closeSheet()">Cancel</button>
-      <button class="btn-primary" onclick="saveTask()">${prefill?'Save':'Add task'}</button>
+      <button class="btn-primary" onclick="saveTask()">${prefill?'Save changes':'Add task'}</button>
     </div>`);
-  setTimeout(() => document.getElementById('s-text').focus(), 100);
+  setTimeout(()=>document.getElementById('s-text').focus(),100);
 }
 
 function openAddJournal(prefill) {
-  const today = todayISO();
   openSheet(`
-    <div class="sheet-title">${prefill ? 'Edit entry' : 'New entry'}</div>
-    <div class="field">
-      <div class="field-label">Date</div>
-      <input type="date" id="s-date" value="${prefill?prefill.date:today}">
-    </div>
-    <div class="field">
-      <div class="field-label">Mood</div>
-      <select id="s-mood">${MOODS.map(m=>`<option value="${m}" ${prefill&&prefill.mood===m?'selected':''}>${m.charAt(0).toUpperCase()+m.slice(1)}</option>`).join('')}</select>
-    </div>
-    <div class="field">
-      <div class="field-label">Entry</div>
-      <textarea id="s-text" style="min-height:140px" placeholder="What happened today? How are you feeling? Use #hashtags">${prefill?prefill.rawText:''}</textarea>
-      <div class="sheet-hint">Type #hashtags anywhere in your text</div>
-    </div>
+    <div class="sheet-title">${prefill?'Edit entry':'New entry'}</div>
+    <div class="field"><div class="field-label">Date</div>
+      <input type="date" id="s-date" value="${prefill?prefill.date:todayISO()}"></div>
+    <div class="field"><div class="field-label">Mood</div>
+      <select id="s-mood">${MOODS.map(m=>`<option value="${m}" ${prefill&&prefill.mood===m?'selected':''}>${m.charAt(0).toUpperCase()+m.slice(1)}</option>`).join('')}</select></div>
+    <div class="field"><div class="field-label">Entry</div>
+      <textarea id="s-text" style="min-height:140px" placeholder="What happened? How are you feeling? Use #hashtags">${prefill?prefill.rawText:''}</textarea>
+      <div class="sheet-hint">Type #hashtags anywhere in your text</div></div>
     <div class="sheet-actions">
       <button class="btn-secondary" onclick="_closeSheet()">Cancel</button>
-      <button class="btn-primary" onclick="saveJournal()">${prefill?'Save':'Save entry'}</button>
+      <button class="btn-primary" onclick="saveJournal()">${prefill?'Save changes':'Save entry'}</button>
     </div>`);
-  setTimeout(() => document.getElementById('s-text').focus(), 100);
+  setTimeout(()=>document.getElementById('s-text').focus(),100);
 }
 
 // ─── Edit ─────────────────────────────────────────────────────────────────────
 function openEdit(type, id, group) {
-  editingId = id; editingGroup = group || null;
-  if (type === 'idea') {
-    const item = state.ideas.find(x => x.id === id);
-    if (!item) return;
-    openAddIdea({ ...item, rawText: item.rawText || item.text });
-  } else if (type === 'task') {
-    const list = state.tasks[group] || [];
-    const item = list.find(x => x.id === id);
-    if (!item) return;
-    openAddTask({ ...item, rawText: item.rawText || item.text, group });
-  } else if (type === 'journal') {
-    const item = state.journal.find(x => x.id === id);
-    if (!item) return;
-    openAddJournal({ ...item, rawText: item.rawText || item.text });
+  editingId = id;
+  if (type==='idea') {
+    const item = state.ideas.find(x=>x.id===id); if (!item) return;
+    openAddIdea({...item, rawText:item.rawText||item.text});
+  } else if (type==='task') {
+    const list = state.tasks[group]||[];
+    const item = list.find(x=>x.id===id); if (!item) return;
+    openAddTask({...item, rawText:item.rawText||item.text, group});
+  } else if (type==='journal') {
+    const item = state.journal.find(x=>x.id===id); if (!item) return;
+    openAddJournal({...item, rawText:item.rawText||item.text});
   }
 }
 
 // ─── Save ─────────────────────────────────────────────────────────────────────
 function saveIdea() {
-  const rawText = document.getElementById('s-text').value.trim();
-  if (!rawText) return;
+  const rawText = document.getElementById('s-text').value.trim(); if (!rawText) return;
   const cat = document.getElementById('s-cat').value;
   const tags = extractTags(rawText);
-  const cleanText = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
-
+  const text = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
   if (editingId) {
-    const idx = state.ideas.findIndex(x => x.id === editingId);
-    if (idx > -1) state.ideas[idx] = { ...state.ideas[idx], cat, rawText, text: cleanText, tags };
+    const idx = state.ideas.findIndex(x=>x.id===editingId);
+    if (idx>-1) state.ideas[idx]={...state.ideas[idx],cat,rawText,text,tags};
   } else {
-    state.ideas.unshift({ id: nextId++, cat, rawText, text: cleanText, tags, date: todayISO() });
+    state.ideas.unshift({id:nextId++,cat,rawText,text,tags,date:todayISO()});
   }
   save(); _closeSheet(); render();
 }
 
 function saveTask() {
-  const rawText = document.getElementById('s-text').value.trim();
-  if (!rawText) return;
+  const rawText = document.getElementById('s-text').value.trim(); if (!rawText) return;
   const prio = document.getElementById('s-prio').value;
   const group = document.getElementById('s-when').value;
   const tags = extractTags(rawText);
-  const cleanText = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
-
+  const text = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
   if (editingId) {
-    // remove from old group
-    state.tasks.today = state.tasks.today.filter(x => x.id !== editingId);
-    state.tasks.upcoming = state.tasks.upcoming.filter(x => x.id !== editingId);
-    state.tasks[group].unshift({ id: editingId, prio, rawText, text: cleanText, tags, done: false });
+    GROUPS.forEach(g=>{ state.tasks[g]=state.tasks[g].filter(x=>x.id!==editingId); });
+    state.tasks[group].unshift({id:editingId,prio,rawText,text,tags,done:false});
   } else {
-    state.tasks[group].unshift({ id: nextId++, prio, rawText, text: cleanText, tags, done: false });
+    state.tasks[group].unshift({id:nextId++,prio,rawText,text,tags,done:false});
   }
   save(); _closeSheet(); render();
 }
 
 function saveJournal() {
-  const rawText = document.getElementById('s-text').value.trim();
-  if (!rawText) return;
+  const rawText = document.getElementById('s-text').value.trim(); if (!rawText) return;
   const date = document.getElementById('s-date').value;
   const mood = document.getElementById('s-mood').value;
   const tags = extractTags(rawText);
-  const cleanText = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
-
+  const text = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
   if (editingId) {
-    const idx = state.journal.findIndex(x => x.id === editingId);
-    if (idx > -1) state.journal[idx] = { ...state.journal[idx], date, mood, rawText, text: cleanText, tags };
+    const idx = state.journal.findIndex(x=>x.id===editingId);
+    if (idx>-1) state.journal[idx]={...state.journal[idx],date,mood,rawText,text,tags};
   } else {
-    state.journal.unshift({ id: nextId++, date, mood, rawText, text: cleanText, tags });
-    state.journal.sort((a,b) => b.date.localeCompare(a.date));
+    state.journal.unshift({id:nextId++,date,mood,rawText,text,tags,createdAt:nowISO()});
+    state.journal.sort((a,b)=>b.date.localeCompare(a.date));
   }
   save(); _closeSheet(); render();
 }
@@ -622,50 +651,25 @@ function saveJournal() {
 // ─── Delete ───────────────────────────────────────────────────────────────────
 function delIdea(id) {
   if (!confirm('Delete this idea?')) return;
-  state.ideas = state.ideas.filter(x => x.id !== id);
-  save(); render();
+  state.ideas=state.ideas.filter(x=>x.id!==id); save(); render();
 }
 function delJournal(id) {
   if (!confirm('Delete this entry?')) return;
-  state.journal = state.journal.filter(x => x.id !== id);
-  save(); render();
+  state.journal=state.journal.filter(x=>x.id!==id); save(); render();
 }
-
-// ─── Tasks ────────────────────────────────────────────────────────────────────
 function togTask(group, id) {
-  const t = state.tasks[group].find(x => x.id === id);
-  if (t) { t.done = !t.done; save(); render(); }
+  const t=state.tasks[group].find(x=>x.id===id);
+  if (t){t.done=!t.done;save();render();}
 }
-
-// ─── Header + button ──────────────────────────────────────────────────────────
-// Swap header button to + when not on dash
-function updateHeaderBtn() {
-  const btn = document.getElementById('header-btn');
-  if (curPanel === 'dash') {
-    btn.setAttribute('aria-label','Search');
-    btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`;
-    btn.onclick = toggleSearch;
-  } else {
-    btn.setAttribute('aria-label','Add');
-    btn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
-    btn.onclick = openAdd;
-  }
-}
-
-const origSw = sw;
-window.sw = function(name) {
-  origSw(name);
-  updateHeaderBtn();
-};
 
 // ─── Service Worker ───────────────────────────────────────────────────────────
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 load();
-render();
+sw('dash');
 </script>
 </body>
 </html>
