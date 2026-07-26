@@ -145,6 +145,29 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 
 mark{background:#FAC775;color:#633806;border-radius:2px}
 .empty-state{text-align:center;color:var(--text3);font-size:14px;padding:40px 20px;line-height:1.6}
+
+/* Settings */
+.settings-section{margin-bottom:28px}
+.settings-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:8px}
+.settings-card{background:var(--bg2);border-radius:14px;overflow:hidden}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:0.5px solid var(--border);cursor:pointer}
+.settings-row:last-child{border-bottom:none}
+.settings-row:active{background:var(--bg3)}
+.settings-row-left{display:flex;align-items:center;gap:12px}
+.settings-row-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.settings-row-icon svg{width:16px;height:16px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.settings-row-title{font-size:15px;color:var(--text)}
+.settings-row-sub{font-size:12px;color:var(--text3);margin-top:1px}
+.settings-row-arrow{color:var(--text3);font-size:18px}
+.settings-stat{font-size:22px;font-weight:500;color:var(--text)}
+.settings-stat-row{display:flex;gap:10px;margin-bottom:0}
+.stat-box{flex:1;background:var(--bg2);border-radius:12px;padding:12px 14px}
+.stat-val{font-size:22px;font-weight:500;color:var(--text)}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.import-area{width:100%;font-size:13px;padding:10px 12px;border-radius:10px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-family:inherit;min-height:80px;resize:none;line-height:1.5;margin-bottom:10px}
+.import-area:focus{outline:none;border-color:var(--text3)}
+.toast{position:fixed;bottom:calc(var(--safe-bottom) + 80px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:13px;padding:9px 18px;border-radius:20px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -165,7 +188,9 @@ mark{background:#FAC775;color:#633806;border-radius:2px}
     <div class="panel" id="panel-tasks"></div>
     <div class="panel" id="panel-journal"></div>
     <div class="panel" id="panel-search"></div>
+    <div class="panel" id="panel-settings"></div>
   </div>
+  <div class="toast" id="toast"></div>
   <nav id="nav" class="hidden">
     <button class="nav-btn" onclick="sw('ideas')" id="nav-ideas">
       <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>Ideas
@@ -175,6 +200,9 @@ mark{background:#FAC775;color:#633806;border-radius:2px}
     </button>
     <button class="nav-btn" onclick="sw('journal')" id="nav-journal">
       <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>Journal
+    </button>
+    <button class="nav-btn" onclick="sw('settings')" id="nav-settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings
     </button>
   </nav>
 </div>
@@ -291,7 +319,7 @@ function sw(name) {
   const isDash = name === 'dash';
   document.getElementById('nav').classList.toggle('hidden', isDash);
   document.getElementById('back-btn').classList.toggle('visible', !isDash);
-  document.getElementById('header-title').textContent = {dash:'Lifetrack',ideas:'Ideas',tasks:'Tasks',journal:'Journal',search:'Search'}[name]||name;
+  document.getElementById('header-title').textContent = {dash:'Lifetrack',ideas:'Ideas',tasks:'Tasks',journal:'Journal',search:'Search',settings:'Settings'}[name]||name;
 
   // header right button
   const btn = document.getElementById('header-btn');
@@ -299,7 +327,7 @@ function sw(name) {
     btn.setAttribute('aria-label','Search');
     btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`;
     btn.onclick = toggleSearch;
-  } else if (name === 'search') {
+  } else if (name === 'search' || name === 'settings') {
     btn.innerHTML = '';
     btn.onclick = null;
   } else {
@@ -340,6 +368,7 @@ function render() {
   else if (curPanel==='tasks') renderTasks();
   else if (curPanel==='journal') renderJournal();
   else if (curPanel==='search') renderSearch();
+  else if (curPanel==='settings') renderSettings();
 }
 
 // Dashboard
@@ -660,6 +689,148 @@ function delJournal(id) {
 function togTask(group, id) {
   const t=state.tasks[group].find(x=>x.id===id);
   if (t){t.done=!t.done;save();render();}
+}
+
+// ─── Settings ─────────────────────────────────────────────────────────────────
+function renderSettings() {
+  const el = document.getElementById('panel-settings');
+  const ideaCount = state.ideas.length;
+  const taskCount = allTasks().length;
+  const journalCount = state.journal.length;
+  const tagCount = tagFrequency().length;
+
+  el.innerHTML = `
+    <div class="settings-section">
+      <div class="settings-label">Your data</div>
+      <div style="display:flex;gap:8px;margin-bottom:0">
+        <div class="stat-box"><div class="stat-val">${ideaCount}</div><div class="stat-lbl">Ideas</div></div>
+        <div class="stat-box"><div class="stat-val">${taskCount}</div><div class="stat-lbl">Tasks</div></div>
+        <div class="stat-box"><div class="stat-val">${journalCount}</div><div class="stat-lbl">Journal</div></div>
+        <div class="stat-box"><div class="stat-val">${tagCount}</div><div class="stat-lbl">Tags</div></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-label">Backup & Restore</div>
+      <div class="settings-card">
+        <div class="settings-row" onclick="exportData()">
+          <div class="settings-row-left">
+            <div class="settings-row-icon" style="background:#378ADD"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div>
+              <div class="settings-row-title">Export data</div>
+              <div class="settings-row-sub">Copy all your data to clipboard</div>
+            </div>
+          </div>
+          <div class="settings-row-arrow">›</div>
+        </div>
+        <div class="settings-row" onclick="showImport()">
+          <div class="settings-row-left">
+            <div class="settings-row-icon" style="background:#5A9E6F"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+            <div>
+              <div class="settings-row-title">Import data</div>
+              <div class="settings-row-sub">Paste previously exported data</div>
+            </div>
+          </div>
+          <div class="settings-row-arrow">›</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-label">Danger zone</div>
+      <div class="settings-card">
+        <div class="settings-row" onclick="clearAllData()">
+          <div class="settings-row-left">
+            <div class="settings-row-icon" style="background:#C0392B"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
+            <div>
+              <div class="settings-row-title" style="color:#C0392B">Clear all data</div>
+              <div class="settings-row-sub">Permanently delete everything</div>
+            </div>
+          </div>
+          <div class="settings-row-arrow">›</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;font-size:11px;color:var(--text3);padding:8px 0 16px">Lifetrack · your data stays on your device</div>`;
+}
+
+function exportData() {
+  const json = JSON.stringify(state, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(json).then(() => {
+      showToast('Data copied to clipboard ✓');
+    }).catch(() => fallbackCopy(json));
+  } else {
+    fallbackCopy(json);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); showToast('Data copied to clipboard ✓'); }
+  catch(e) { showToast('Copy failed — try long-pressing the text'); }
+  document.body.removeChild(ta);
+}
+
+function showImport() {
+  openSheet(`
+    <div class="sheet-title">Import data</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6">Paste your previously exported data below. This will <strong>replace</strong> all current data.</p>
+    <textarea class="import-area" id="import-text" placeholder="Paste your exported data here..."></textarea>
+    <div class="sheet-actions">
+      <button class="btn-secondary" onclick="_closeSheet()">Cancel</button>
+      <button class="btn-primary" onclick="importData()">Import</button>
+    </div>`);
+  setTimeout(()=>document.getElementById('import-text').focus(),100);
+}
+
+function importData() {
+  const raw = document.getElementById('import-text').value.trim();
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed.ideas || !parsed.tasks || !parsed.journal) {
+      showToast('Invalid data format'); return;
+    }
+    // migrate old groups if needed
+    if (parsed.tasks.upcoming && !parsed.tasks.later) {
+      parsed.tasks.later = parsed.tasks.upcoming;
+      delete parsed.tasks.upcoming;
+    }
+    if (!parsed.tasks.tomorrow) parsed.tasks.tomorrow = [];
+    if (!parsed.tasks.later) parsed.tasks.later = [];
+    state = parsed;
+    const all = [...state.ideas, ...allTasks(), ...state.journal];
+    if (all.length) nextId = Math.max(...all.map(x=>x.id||0)) + 1;
+    save();
+    _closeSheet();
+    showToast('Data imported successfully ✓');
+    renderSettings();
+  } catch(e) {
+    showToast('Could not read that data — check and try again');
+  }
+}
+
+function clearAllData() {
+  if (!confirm('Delete ALL your ideas, tasks, and journal entries? This cannot be undone.')) return;
+  state = { ideas:[], tasks:{today:[],tomorrow:[],later:[]}, journal:[] };
+  nextId = 1;
+  save();
+  showToast('All data cleared');
+  renderSettings();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
 }
 
 // ─── Service Worker ───────────────────────────────────────────────────────────
