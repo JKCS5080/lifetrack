@@ -168,6 +168,73 @@ mark{background:#FAC775;color:#633806;border-radius:2px}
 .import-area:focus{outline:none;border-color:var(--text3)}
 .toast{position:fixed;bottom:calc(var(--safe-bottom) + 80px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:13px;padding:9px 18px;border-radius:20px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
+
+/* Task flags */
+.flag{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--bg3);color:var(--text)}
+.flag-top{background:#FCEBEB;color:#A32D2D}
+.flag-focus{background:#E6F1FB;color:#0C447C}
+.flag-wait{background:#F1EFE8;color:#444441}
+.flag-date{background:var(--bg3);color:var(--text2)}
+.flag-late{background:#FAEEDA;color:#854F0B}
+.check-row{display:flex;gap:8px;flex-wrap:wrap}
+.check-pill{display:flex;align-items:center;gap:6px;font-size:14px;padding:8px 12px;border-radius:10px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text)}
+.check-pill input{width:16px;height:16px}
+.date-row{display:flex;gap:8px}
+.date-row input{flex:1}
+.date-clear{padding:0 12px;border-radius:10px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-size:13px}
+
+/* Planner */
+.pl-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pl-nav button{background:var(--bg2);border:0.5px solid var(--border2);border-radius:20px;padding:6px 12px;font-size:13px;color:var(--text)}
+.pl-range{font-size:14px;font-weight:600}
+.pl-actions{display:flex;gap:8px;margin-bottom:18px}
+.pl-actions button{flex:1;padding:11px;border-radius:12px;font-size:14px;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text)}
+.pl-actions button.primary{background:var(--text);color:var(--bg);border:none}
+.pl-week{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:6px 0 8px}
+.pl-day{background:var(--bg2);border-radius:12px;padding:10px 13px;margin-bottom:8px}
+.pl-day.today{outline:1.5px solid var(--text3)}
+.pl-day-h{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.pl-day-h span{color:var(--text3);font-weight:400}
+.pl-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;border-top:0.5px solid var(--border)}
+.pl-item:first-of-type{border-top:none}
+.pl-item .task-cb{width:16px;height:16px;margin-top:1px}
+.pl-item-text{flex:1;line-height:1.4}
+.pl-item-text.done{text-decoration:line-through;color:var(--text3)}
+.pl-empty{font-size:12px;color:var(--text3)}
+.pl-box-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:18px 0 8px}
+.sync-pre{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:12px}
+.sync-list{font-size:13px;line-height:1.5;margin:0 0 12px 18px}
+
+/* Print layout (hidden on screen) */
+#print-root{display:none}
+@media print{
+  @page{size:5.75in 8.25in;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #app,#sheet-overlay,.toast{display:none!important}
+  #print-root{display:block}
+  .pp{width:5.75in;height:8.25in;position:relative;page-break-after:always;break-after:page;overflow:hidden;font-family:Helvetica,Arial,sans-serif;color:#444}
+  .pp:last-child{page-break-after:auto;break-after:auto}
+}
+.pp-in{position:absolute;top:.3in;bottom:.25in}
+.pp.left .pp-in{left:.25in;right:.5in}
+.pp.right .pp-in{left:.5in;right:.25in}
+.pp-head{height:.3in;font-size:7pt;font-weight:bold;display:flex;align-items:flex-start;gap:6px}
+.pp-head .ln{border-bottom:.4pt solid #bbb;flex:1;height:9pt;font-weight:normal;color:#222}
+.pp-band{height:2.3in;margin-bottom:.15in;display:flex;flex-direction:column}
+.pp-wk{font-size:6pt;font-weight:bold;height:.18in}
+.pp-cols{flex:1;display:flex;border-top:.6pt solid #bbb;border-bottom:.6pt solid #bbb}
+.pp-col{width:1.25in;border-left:.4pt solid #bbb;padding:2pt 3.5pt;overflow:hidden}
+.pp-col:first-child{border-left:none}
+.pp-col.side{border:.6pt solid #bbb;border-radius:3pt;margin-left:.08in;width:calc(1.25in - .08in);margin-top:-.6pt;margin-bottom:-.6pt}
+.pp-dh{font-size:7pt;font-weight:bold;display:flex;justify-content:space-between;margin-bottom:2pt}
+.pp-dh span{font-weight:normal;color:#888}
+.pp-tag{font-size:5pt;color:#888;text-transform:uppercase;letter-spacing:.03em}
+.pp-line{border-bottom:.3pt solid #ccc;height:13.5pt;font-size:6.5pt;color:#222;line-height:13pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-line.box::before{content:'';display:inline-block;width:5pt;height:5pt;border:.5pt solid #aaa;margin-right:3pt;vertical-align:-0.5pt}
+.pp-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.1in}
+.pp-box{flex:1;border:.6pt solid #bbb;border-radius:3pt;padding:3pt 5pt;overflow:hidden}
+.pp-box h4{font-size:6pt;margin:0 0 3pt}
+.pp-dots{position:absolute;inset:16pt 6pt 6pt;background-image:radial-gradient(#bbb .5pt,transparent .6pt);background-size:.18in .18in}
 </style>
 </head>
 <body>
@@ -187,6 +254,7 @@ mark{background:#FAC775;color:#633806;border-radius:2px}
     <div class="panel" id="panel-ideas"></div>
     <div class="panel" id="panel-tasks"></div>
     <div class="panel" id="panel-journal"></div>
+    <div class="panel" id="panel-planner"></div>
     <div class="panel" id="panel-search"></div>
     <div class="panel" id="panel-settings"></div>
   </div>
@@ -198,6 +266,9 @@ mark{background:#FAC775;color:#633806;border-radius:2px}
     <button class="nav-btn" onclick="sw('tasks')" id="nav-tasks">
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Tasks
     </button>
+    <button class="nav-btn" onclick="sw('planner')" id="nav-planner">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M12 10v11"/></svg>Planner
+    </button>
     <button class="nav-btn" onclick="sw('journal')" id="nav-journal">
       <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>Journal
     </button>
@@ -206,6 +277,8 @@ mark{background:#FAC775;color:#633806;border-radius:2px}
     </button>
   </nav>
 </div>
+
+<div id="print-root"></div>
 
 <div id="sheet-overlay" onclick="closeSheet(event)">
   <div id="sheet"><div class="sheet-handle"></div><div id="sheet-body"></div></div>
@@ -280,7 +353,31 @@ function fmtTime(iso) {
   return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
 function nowISO() { return new Date().toISOString(); }
-function todayISO() { return new Date().toISOString().split('T')[0]; }
+function localISO(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function todayISO() { return localISO(new Date()); }
+function addDays(iso, n) { const d=new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n); return localISO(d); }
+function mondayOf(iso) { const d=new Date(iso+'T00:00:00'); const wd=(d.getDay()+6)%7; d.setDate(d.getDate()-wd); return localISO(d); }
+
+// Tasks with their stored group attached
+function allTasksG() { return GROUPS.flatMap(g=>state.tasks[g].map(t=>({...t,_g:g}))); }
+function findTask(id) { for (const g of GROUPS) { const t=state.tasks[g].find(x=>x.id===id); if (t) return {t,g}; } return null; }
+// A dated task shows in Today / Tomorrow / Later based on its date; undated tasks keep their chosen group
+function effGroup(t, stored) {
+  if (!t.date) return stored;
+  const today = todayISO();
+  if (t.date <= today) return 'today';
+  if (t.date === addDays(today,1)) return 'tomorrow';
+  return 'later';
+}
+function taskFlags(t) {
+  let h='';
+  if (t.date) { const late=!t.done && t.date<todayISO(); h+=`<span class="flag ${late?'flag-late':'flag-date'}">${late?'Overdue · ':''}${fmtDateShort(t.date)}</span>`; }
+  if (t.top) h+='<span class="flag flag-top">Top priority</span>';
+  if (t.focus) h+='<span class="flag flag-focus">Morning focus</span>';
+  if (t.wait) h+='<span class="flag flag-wait">Waiting on</span>';
+  return h;
+}
+function esc(s){ return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function hi(text) {
   if (!searchQ || !text) return text||'';
@@ -319,7 +416,7 @@ function sw(name) {
   const isDash = name === 'dash';
   document.getElementById('nav').classList.toggle('hidden', isDash);
   document.getElementById('back-btn').classList.toggle('visible', !isDash);
-  document.getElementById('header-title').textContent = {dash:'Lifetrack',ideas:'Ideas',tasks:'Tasks',journal:'Journal',search:'Search',settings:'Settings'}[name]||name;
+  document.getElementById('header-title').textContent = {dash:'Lifetrack',ideas:'Ideas',tasks:'Tasks',planner:'Planner',journal:'Journal',search:'Search',settings:'Settings'}[name]||name;
 
   // header right button
   const btn = document.getElementById('header-btn');
@@ -367,6 +464,7 @@ function render() {
   else if (curPanel==='ideas') renderIdeas();
   else if (curPanel==='tasks') renderTasks();
   else if (curPanel==='journal') renderJournal();
+  else if (curPanel==='planner') renderPlanner();
   else if (curPanel==='search') renderSearch();
   else if (curPanel==='settings') renderSettings();
 }
@@ -375,20 +473,20 @@ function render() {
 function renderDash() {
   const el = document.getElementById('panel-dash');
   const recentIdeas = state.ideas.slice(0,3);
-  const openTasks = allTasks().filter(t=>!t.done).slice(0,4);
+  const openTasks = allTasksG().filter(t=>!t.done).sort((a,b)=>(b.top?1:0)-(a.top?1:0)||(a.date||'9').localeCompare(b.date||'9')).slice(0,4);
   const recentJournal = state.journal.slice(0,3);
   const topTags = tagFrequency().slice(0,16);
 
   const ideasHTML = recentIdeas.length
-    ? recentIdeas.map(i=>`<div class="dash-row"><div class="dash-row-text">${i.text}</div><div class="dash-row-meta">${i.cat}</div></div>`).join('')
+    ? recentIdeas.map(i=>`<div class="dash-row" onclick="openEdit('idea',${i.id})" style="cursor:pointer"><div class="dash-row-text">${i.text}</div><div class="dash-row-meta">${i.cat}</div></div>`).join('')
     : '<div class="dash-empty">No ideas yet</div>';
 
   const tasksHTML = openTasks.length
-    ? openTasks.map(t=>`<div class="dash-row"><div class="dash-cb"></div><div class="dash-row-text">${t.text}</div><div class="dash-row-meta">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</div></div>`).join('')
+    ? openTasks.map(t=>`<div class="dash-row" onclick="openEdit('task',${t.id},'${t._g}')" style="cursor:pointer"><div class="dash-cb"></div><div class="dash-row-text">${t.text}</div><div class="dash-row-meta">${t.date?fmtDateShort(t.date):(PRIOS.find(p=>p[0]===t.prio)?.[1]||'')}</div></div>`).join('')
     : '<div class="dash-empty">All clear ✓</div>';
 
   const journalHTML = recentJournal.length
-    ? recentJournal.map(j=>`<div class="dash-row"><div class="dash-row-text">${(j.text||'').slice(0,70)}${j.text&&j.text.length>70?'…':''}</div><div class="dash-row-meta">${fmtDateShort(j.date)}</div></div>`).join('')
+    ? recentJournal.map(j=>`<div class="dash-row" onclick="openEdit('journal',${j.id})" style="cursor:pointer"><div class="dash-row-text">${(j.text||'').slice(0,70)}${j.text&&j.text.length>70?'…':''}</div><div class="dash-row-meta">${fmtDateShort(j.date)}</div></div>`).join('')
     : '<div class="dash-empty">No entries yet</div>';
 
   const tagsHTML = topTags.length
@@ -410,7 +508,7 @@ function renderDash() {
       <div class="dash-header">
         <button class="dash-link" onclick="sw('tasks')">
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-          Open Tasks
+          Tasks
         </button>
         <button class="dash-add" onclick="openAddTask()" aria-label="Add task"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
       </div>
@@ -458,21 +556,25 @@ function renderIdeas() {
 function renderTasks() {
   const el = document.getElementById('panel-tasks');
   const groupDefs = [['today','Today'],['tomorrow','Tomorrow'],['later','Later']];
-  el.innerHTML = groupDefs.map(([key,label])=>{
-    const filtered = state.tasks[key].filter(matchQ);
-    const rows = filtered.length
-      ? filtered.map(t=>`
+  const all = allTasksG().filter(matchQ);
+  const row = t=>`
           <div class="task-item">
-            <div class="task-cb ${t.done?'done':''}" onclick="togTask('${key}',${t.id})"></div>
+            <div class="task-cb ${t.done?'done':''}" onclick="togTask(${t.id})"></div>
             <div class="task-body">
               <div class="task-text ${t.done?'done':''}">${hi(t.text)}</div>
-              <div class="task-pills"><span class="prio ${t.prio}">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</span>${renderTagPills(t.tags)}</div>
+              <div class="task-pills"><span class="prio ${t.prio}">${PRIOS.find(p=>p[0]===t.prio)?.[1]||''}</span>${taskFlags(t)}${renderTagPills(t.tags)}</div>
             </div>
-            <button class="task-edit-btn" onclick="openEdit('task',${t.id},'${key}')" aria-label="Edit">···</button>
-          </div>`).join('')
-      : '<div class="dash-empty" style="padding:6px 0">None</div>';
+            <button class="task-edit-btn" onclick="openEdit('task',${t.id},'${t._g}')" aria-label="Edit">···</button>
+          </div>`;
+  const sortOpen = (a,b)=>(b.top?1:0)-(a.top?1:0)||(a.date||'9').localeCompare(b.date||'9');
+  let html = groupDefs.map(([key,label])=>{
+    const list = all.filter(t=>!t.done && effGroup(t,t._g)===key).sort(sortOpen);
+    const rows = list.length ? list.map(row).join('') : '<div class="dash-empty" style="padding:6px 0">None</div>';
     return `<div class="task-group"><div class="task-group-label">${label}</div>${rows}</div>`;
   }).join('');
+  const done = all.filter(t=>t.done).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
+  if (done.length) html += `<div class="task-group"><div class="task-group-label">Completed</div>${done.map(row).join('')}</div>`;
+  el.innerHTML = html;
 }
 
 // Journal
@@ -558,7 +660,7 @@ function _closeSheet() { document.getElementById('sheet-overlay').classList.remo
 
 function openAdd() {
   if (curPanel==='ideas') openAddIdea();
-  else if (curPanel==='tasks') openAddTask();
+  else if (curPanel==='tasks' || curPanel==='planner') openAddTask();
   else if (curPanel==='journal') openAddJournal();
 }
 
@@ -586,8 +688,16 @@ function openAddTask(prefill) {
         <option value="tomorrow" ${prefill&&prefill.group==='tomorrow'?'selected':''}>Tomorrow</option>
         <option value="later" ${prefill&&prefill.group==='later'?'selected':''}>Later</option>
       </select></div>
+    <div class="field"><div class="field-label">Date (optional — puts it on your planner)</div>
+      <div class="date-row"><input type="date" id="s-date" value="${prefill&&prefill.date?prefill.date:''}"><button class="date-clear" onclick="document.getElementById('s-date').value=''">Clear</button></div></div>
     <div class="field"><div class="field-label">Priority</div>
       <select id="s-prio">${PRIOS.map(p=>`<option value="${p[0]}" ${prefill&&prefill.prio===p[0]?'selected':''}>${p[1]}</option>`).join('')}</select></div>
+    <div class="field"><div class="field-label">Planner</div>
+      <div class="check-row">
+        <label class="check-pill"><input type="checkbox" id="s-top" ${prefill&&prefill.top?'checked':''}>Top priority</label>
+        <label class="check-pill"><input type="checkbox" id="s-focus" ${prefill&&prefill.focus?'checked':''}>Morning focus</label>
+        <label class="check-pill"><input type="checkbox" id="s-wait" ${prefill&&prefill.wait?'checked':''}>Waiting on</label>
+      </div></div>
     <div class="field"><div class="field-label">Task</div>
       <textarea id="s-text" placeholder="What needs doing? Use #hashtags to tag it">${prefill?prefill.rawText:''}</textarea>
       <div class="sheet-hint">Type #hashtags anywhere in your text</div></div>
@@ -652,11 +762,17 @@ function saveTask() {
   const group = document.getElementById('s-when').value;
   const tags = extractTags(rawText);
   const text = rawText.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
+  const date = document.getElementById('s-date').value || '';
+  const top = document.getElementById('s-top').checked;
+  const focus = document.getElementById('s-focus').checked;
+  const wait = document.getElementById('s-wait').checked;
   if (editingId) {
+    const old = findTask(editingId);
+    const keep = old ? old.t : {done:false};
     GROUPS.forEach(g=>{ state.tasks[g]=state.tasks[g].filter(x=>x.id!==editingId); });
-    state.tasks[group].unshift({id:editingId,prio,rawText,text,tags,done:false});
+    state.tasks[group].unshift({...keep,id:editingId,prio,rawText,text,tags,date,top,focus,wait});
   } else {
-    state.tasks[group].unshift({id:nextId++,prio,rawText,text,tags,done:false});
+    state.tasks[group].unshift({id:nextId++,prio,rawText,text,tags,done:false,date,top,focus,wait,created:todayISO()});
   }
   save(); _closeSheet(); render();
 }
@@ -686,9 +802,147 @@ function delJournal(id) {
   if (!confirm('Delete this entry?')) return;
   state.journal=state.journal.filter(x=>x.id!==id); save(); render();
 }
-function togTask(group, id) {
-  const t=state.tasks[group].find(x=>x.id===id);
-  if (t){t.done=!t.done;save();render();}
+function togTask(id) {
+  const f=findTask(id); if (!f) return;
+  f.t.done=!f.t.done; f.t.doneAt = f.t.done ? todayISO() : undefined;
+  save(); render();
+}
+
+// ─── Planner ──────────────────────────────────────────────────────────────────
+let plStart = null; // Monday the two-week view starts on
+const DAYN = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+
+function plDays() { return Array.from({length:14},(_,i)=>addDays(plStart,i)); }
+function plData() {
+  const tasks = allTasksG();
+  const end = addDays(plStart,13);
+  return {
+    byDay: d => tasks.filter(t=>t.date===d).sort((a,b)=>(b.top?1:0)-(a.top?1:0)||(b.focus?1:0)-(a.focus?1:0)),
+    carry: tasks.filter(t=>!t.done && t.date && t.date<plStart),
+    waiting: tasks.filter(t=>!t.done && t.wait && !(t.date && t.date>=plStart && t.date<=end)),
+    end
+  };
+}
+function plShift(n) { plStart = addDays(plStart, n*14); render(); }
+function plToday() { plStart = mondayOf(todayISO()); render(); }
+
+function renderPlanner() {
+  if (!plStart) plStart = mondayOf(todayISO());
+  const el = document.getElementById('panel-planner');
+  const D = plData(), today = todayISO();
+  const item = t=>`<div class="pl-item"><div class="task-cb ${t.done?'done':''}" onclick="togTask(${t.id})"></div><div class="pl-item-text ${t.done?'done':''}" onclick="openEdit('task',${t.id},'${t._g}')">${esc(t.text)} ${t.top?'<span class="flag flag-top">Top</span>':''}${t.focus?'<span class="flag flag-focus">Focus</span>':''}${t.wait?'<span class="flag flag-wait">Waiting</span>':''}</div></div>`;
+  const days = plDays();
+  const week = w => days.slice(w*7,w*7+7).map((d,i)=>{
+    const list = D.byDay(d);
+    return `<div class="pl-day ${d===today?'today':''}"><div class="pl-day-h">${DAYN[i]} <span>${fmtDateShort(d)}</span></div>${list.length?list.map(item).join(''):'<div class="pl-empty">—</div>'}</div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="pl-nav"><button onclick="plShift(-1)">‹ Prev</button><div class="pl-range" onclick="plToday()">${fmtDateShort(plStart)} – ${fmtDateShort(D.end)}</div><button onclick="plShift(1)">Next ›</button></div>
+    <div class="pl-actions"><button class="primary" onclick="printPlanner()">Print spread</button><button onclick="sendToClaude()">Send to Claude</button><button onclick="showApplyUpdate()">Apply update</button></div>
+    ${localStorage.getItem('lt4_backup')?'<div style="text-align:center;margin:-8px 0 14px"><button class="card-btn" onclick="undoUpdate()">Undo last Claude update</button></div>':''}
+    <div class="pl-week">Week 1</div>${week(0)}
+    <div class="pl-week" style="margin-top:16px">Week 2</div>${week(1)}
+    <div class="pl-box-label">Carry over</div><div class="pl-day">${D.carry.length?D.carry.map(item).join(''):'<div class="pl-empty">Nothing carried over</div>'}</div>
+    <div class="pl-box-label">Waiting on</div><div class="pl-day">${D.waiting.length?D.waiting.map(item).join(''):'<div class="pl-empty">Nothing waiting</div>'}</div>
+    <div class="sheet-hint" style="text-align:center;margin-top:12px">Tasks with a date show up here. Undated tasks stay in Tasks.</div>`;
+}
+
+function printPlanner() {
+  if (!plStart) plStart = mondayOf(todayISO());
+  const D = plData(), days = plDays();
+  const N = 10; // lines per day
+  const line = (txt,tag,box) => `<div class="pp-line${box?' box':''}">${tag?`<span class="pp-tag">${tag}</span> `:''}${esc(txt||'')}</div>`;
+  const dayCol = (d,i) => {
+    const list = D.byDay(d).filter(t=>!t.done);
+    const top = list.find(t=>t.top), focus = list.find(t=>t.focus && t!==top);
+    const rest = list.filter(t=>t!==top && t!==focus);
+    let h = `<div class="pp-col"><div class="pp-dh">${DAYN[i]} <span>${new Date(d+'T00:00:00').getDate()}</span></div>`;
+    h += line(top?top.text:'','Top',true) + line(focus?focus.text:'','Focus',true);
+    for (let k=0;k<N-2;k++) h += line(rest[k]?rest[k].text:'','',false);
+    return h+'</div>';
+  };
+  const band = (w, from, to, side) => `<div class="pp-band"><div class="pp-wk">${side?'&nbsp;':'WEEK '+(w+1)}</div><div class="pp-cols">${days.slice(w*7+from,w*7+to).map((d,k)=>dayCol(d,from+k)).join('')}${side?`<div class="pp-col side"><div class="pp-dh">NOTES</div></div>`:''}</div></div>`;
+  const boxList = (title, list) => `<div class="pp-box"><h4>${title}</h4>${Array.from({length:9},(_,k)=>line(list[k]?list[k].text:'','',true)).join('')}</div>`;
+  document.getElementById('print-root').innerHTML = `
+    <div class="pp left"><div class="pp-in">
+      <div class="pp-head">WEEK OF <div class="ln">${fmtDateShort(plStart)}</div> TO <div class="ln">${fmtDateShort(D.end)}</div></div>
+      ${band(0,0,4)}${band(1,0,4)}
+      <div class="pp-bottom" style="height:2.35in"><div class="pp-box" style="position:relative"><h4>NOTES</h4><div class="pp-dots"></div></div></div>
+    </div></div>
+    <div class="pp right"><div class="pp-in">
+      <div class="pp-head"></div>
+      ${band(0,4,7,true)}${band(1,4,7,true)}
+      <div class="pp-bottom" style="height:2.35in">${boxList('CARRY OVER',D.carry)}${boxList('WAITING ON',D.waiting)}</div>
+    </div></div>`;
+  setTimeout(()=>window.print(), 100);
+}
+
+// ─── Claude sync ──────────────────────────────────────────────────────────────
+function copyText(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(()=>showToast(msg)).catch(()=>fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function sendToClaude() {
+  const cutoff = addDays(todayISO(), -21);
+  const tasks = allTasksG().filter(t=>!t.done || (t.doneAt||'')>=cutoff).map(t=>{
+    const o={id:t.id,text:t.rawText||t.text};
+    if (t.date) o.date=t.date; if (t.top) o.top=true; if (t.focus) o.focus=true; if (t.wait) o.wait=true; if (t.done) o.done=true;
+    return o;
+  });
+  const payload = {lifetrack_sync:1, today:todayISO(), planner_start:plStart||mondayOf(todayISO()), tasks};
+  copyText('Lifetrack sync — please update my tasks from my planner photo.\n'+JSON.stringify(payload), 'Copied — paste it to Claude with your photo');
+}
+let pendingUpdate = null;
+function showApplyUpdate() {
+  openSheet(`
+    <div class="sheet-title">Apply Claude update</div>
+    <p class="sync-pre">Paste the update Claude sent you. You'll see the changes before anything is saved, and a backup is made first.</p>
+    <textarea class="import-area" id="upd-text" placeholder="Paste Claude's update here..."></textarea>
+    <div class="sheet-actions"><button class="btn-secondary" onclick="_closeSheet()">Cancel</button><button class="btn-primary" onclick="previewUpdate()">Review changes</button></div>`);
+  setTimeout(()=>document.getElementById('upd-text')?.focus(),100);
+}
+function previewUpdate() {
+  const raw = document.getElementById('upd-text').value;
+  let u;
+  try { u = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}')+1)); } catch(e) { showToast('Could not read that update'); return; }
+  if (!u || !u.lifetrack_update) { showToast("That doesn't look like a Claude update"); return; }
+  pendingUpdate = u;
+  const name = id => { const f=findTask(id); return f ? esc(f.t.text) : `(task ${id} not found — skipped)`; };
+  const li = arr => arr.map(x=>`<li>${x}</li>`).join('');
+  const parts = [];
+  if ((u.complete||[]).length) parts.push(`<b>Mark done</b><ul class="sync-list">${li(u.complete.map(name))}</ul>`);
+  if ((u.add||[]).length) parts.push(`<b>Add</b><ul class="sync-list">${li(u.add.map(a=>esc(a.text)+(a.date?' — '+fmtDateShort(a.date):'')))}</ul>`);
+  if ((u.update||[]).length) parts.push(`<b>Change</b><ul class="sync-list">${li(u.update.map(x=>name(x.id)+(x.date?' → '+fmtDateShort(x.date):'')))}</ul>`);
+  if ((u.reopen||[]).length) parts.push(`<b>Un-mark done</b><ul class="sync-list">${li(u.reopen.map(name))}</ul>`);
+  openSheet(`
+    <div class="sheet-title">Review changes</div>
+    ${parts.length?parts.join(''):'<p class="sync-pre">No changes in this update.</p>'}
+    <div class="sheet-actions"><button class="btn-secondary" onclick="_closeSheet()">Cancel</button><button class="btn-primary" onclick="applyUpdate()">Apply</button></div>`);
+}
+function applyUpdate() {
+  const u = pendingUpdate; if (!u) return;
+  try { localStorage.setItem('lt4_backup', JSON.stringify(state)); } catch(e) { showToast('Could not make a backup — nothing changed'); return; }
+  (u.complete||[]).forEach(id=>{ const f=findTask(id); if (f && !f.t.done){ f.t.done=true; f.t.doneAt=todayISO(); } });
+  (u.reopen||[]).forEach(id=>{ const f=findTask(id); if (f){ f.t.done=false; delete f.t.doneAt; } });
+  (u.update||[]).forEach(x=>{
+    const f=findTask(x.id); if (!f) return;
+    ['date','top','focus','wait','prio'].forEach(k=>{ if (k in x) f.t[k]=x[k]; });
+    if (x.text) { f.t.rawText=x.text; f.t.tags=extractTags(x.text); f.t.text=x.text.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim(); }
+  });
+  (u.add||[]).forEach(a=>{
+    if (!a.text) return;
+    const g = GROUPS.includes(a.when) ? a.when : 'later';
+    state.tasks[g].unshift({id:nextId++, prio:a.prio||'p-med', rawText:a.text, text:a.text.replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim(), tags:extractTags(a.text), done:false, date:a.date||'', top:!!a.top, focus:!!a.focus, wait:!!a.wait, created:todayISO()});
+  });
+  pendingUpdate = null;
+  save(); _closeSheet(); render(); showToast('Update applied ✓');
+}
+function undoUpdate() {
+  const b = localStorage.getItem('lt4_backup'); if (!b) return;
+  if (!confirm('Undo the last Claude update and go back to how things were before it?')) return;
+  state = JSON.parse(b); localStorage.removeItem('lt4_backup');
+  save(); render(); showToast('Last update undone');
 }
 
 // ─── Settings ─────────────────────────────────────────────────────────────────
