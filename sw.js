@@ -1,7 +1,7 @@
 // Increment this version string every time you deploy an update.
 // The browser sees a changed sw.js, installs the new worker, and
 // activates it immediately (skipWaiting + clients.claim).
-const VERSION = 'lifetrack-v6';
+const VERSION = 'lifetrack-v7';
 const ASSETS  = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', e => {

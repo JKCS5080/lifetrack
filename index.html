@@ -485,6 +485,12 @@ function renderDash() {
     ? openTasks.map(t=>`<div class="dash-row" onclick="openEdit('task',${t.id},'${t._g}')" style="cursor:pointer"><div class="dash-cb"></div><div class="dash-row-text">${t.text}</div><div class="dash-row-meta">${t.date?fmtDateShort(t.date):(PRIOS.find(p=>p[0]===t.prio)?.[1]||'')}</div></div>`).join('')
     : '<div class="dash-empty">All clear ✓</div>';
 
+  const wkEnd = addDays(todayISO(), 6);
+  const weekTasks = allTasksG().filter(t=>!t.done && t.date && t.date<=wkEnd).sort((a,b)=>a.date.localeCompare(b.date)||(b.top?1:0)-(a.top?1:0)).slice(0,5);
+  const weekHTML = weekTasks.length
+    ? weekTasks.map(t=>`<div class="dash-row" onclick="sw('planner')" style="cursor:pointer"><div class="dash-row-text">${t.top?'★ ':''}${t.text}</div><div class="dash-row-meta">${t.date<todayISO()?'Overdue':fmtDateShort(t.date)}</div></div>`).join('')
+    : '<div class="dash-empty">Nothing dated this week — open Planner</div>';
+
   const journalHTML = recentJournal.length
     ? recentJournal.map(j=>`<div class="dash-row" onclick="openEdit('journal',${j.id})" style="cursor:pointer"><div class="dash-row-text">${(j.text||'').slice(0,70)}${j.text&&j.text.length>70?'…':''}</div><div class="dash-row-meta">${fmtDateShort(j.date)}</div></div>`).join('')
     : '<div class="dash-empty">No entries yet</div>';
@@ -513,6 +519,15 @@ function renderDash() {
         <button class="dash-add" onclick="openAddTask()" aria-label="Add task"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
       </div>
       <div class="dash-card">${tasksHTML}</div>
+    </div>
+    <div class="dash-section">
+      <div class="dash-header">
+        <button class="dash-link" onclick="sw('planner')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>
+          Planner · next 7 days
+        </button>
+      </div>
+      <div class="dash-card">${weekHTML}</div>
     </div>
     <div class="dash-section">
       <div class="dash-header">
